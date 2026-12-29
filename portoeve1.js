@@ -214,3 +214,44 @@ if (certificationsRevealTarget && "IntersectionObserver" in window) {
 
   certificationsRevealWatcher.observe(certificationsRevealTarget);
 }
+
+(() => {
+  const carousel = document.querySelector(".project-carousel");
+  if (!carousel) return;
+
+  const slides = [...carousel.querySelectorAll(".carousel-slide")];
+  const dotsContainer = document.querySelector(".carousel-dots");
+
+  if (!slides.length || !dotsContainer) return;
+
+  let current = 0;
+  dotsContainer.replaceChildren();
+
+  const dots = slides.map((slide, index) => {
+    const dot = document.createElement("button");
+    dot.type = "button";
+    dot.setAttribute("aria-label", `Project ${index + 1}`);
+    dot.addEventListener("click", () => showProject(index));
+    dotsContainer.appendChild(dot);
+    return dot;
+  });
+
+  function showProject(index) {
+    current = (index + slides.length) % slides.length;
+
+    slides.forEach((slide, i) => {
+      slide.hidden = i !== current;
+      dots[i].setAttribute("aria-current", String(i === current));
+    });
+  }
+
+  carousel
+    .querySelector(".carousel-prev")
+    .addEventListener("click", () => showProject(current - 1));
+
+  carousel
+    .querySelector(".carousel-next")
+    .addEventListener("click", () => showProject(current + 1));
+
+  showProject(0);
+})();
