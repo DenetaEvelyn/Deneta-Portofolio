@@ -255,3 +255,68 @@ if (certificationsRevealTarget && "IntersectionObserver" in window) {
 
   showProject(0);
 })();
+
+(() => {
+  const carousel = document.querySelector(".cert-carousel");
+  if (!carousel) return;
+
+  const certificates = [
+    {
+      image: "element/DA sertif.png",
+      title: "Intro to Data Analytics",
+      description: "RevoU · August 2025",
+    },
+    {
+      image: "element/oracle sertif.png",
+      title: "Databases for Developers: Foundations",
+      description: "Oracle Dev Gym · Certificate of Excellence",
+    },
+    {
+      image: "element/uiuxsertif.png",
+      title: "UI/UX Design",
+      description: "UI/UX Design Certificate",
+    },
+    {
+      image: "element/48.png",
+      title: "REVEAL 2026",
+      description: "Study Case Competition · Participant",
+    },
+  ];
+
+  let index = 0;
+
+  function showCertificate() {
+    const total = certificates.length;
+
+    const current = certificates[index];
+    const previous = certificates[(index - 1 + total) % total];
+    const next = certificates[(index + 1) % total];
+
+    function setImage(selector, certificate) {
+      const image = carousel.querySelector(selector);
+      image.src = certificate.image;
+      image.alt = certificate.title;
+    }
+
+    setImage("#cert-image", current);
+    setImage(".cert-left img", previous);
+    setImage(".cert-right img", next);
+
+    carousel.querySelector("#cert-title").textContent = current.title;
+
+    carousel.querySelector("#cert-description").textContent =
+      current.description;
+  }
+
+  function move(step) {
+    index = (index + step + certificates.length) % certificates.length;
+    showCertificate();
+  }
+
+  carousel.querySelector(".cert-prev").onclick = () => move(-1);
+  carousel.querySelector(".cert-next").onclick = () => move(1);
+  carousel.querySelector(".cert-left").onclick = () => move(-1);
+  carousel.querySelector(".cert-right").onclick = () => move(1);
+
+  showCertificate();
+})();

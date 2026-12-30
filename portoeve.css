@@ -1762,3 +1762,155 @@ body {
   box-shadow: none;
   border-radius: 0;
 }
+.carousel-prev,
+.carousel-next {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  line-height: 0;
+}
+
+.carousel-prev svg,
+.carousel-next svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+@media (max-width: 1000px) {
+  .carousel-slide .project-links {
+    order: 7;
+    justify-self: start;
+  }
+}
+.project-visuals--wallet {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  width: 100%;
+}
+
+.carousel-slide .project-visuals--wallet img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: none;
+  aspect-ratio: auto;
+  object-fit: contain;
+  background: transparent;
+  border-radius: 12px;
+}
+.carousel-slide .project-visuals--wallet {
+  width: 100%;
+  max-width: 360px;
+  justify-self: center;
+  gap: 10px;
+}
+
+.carousel-slide .project-visuals--wallet img {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+.cert-carousel {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  align-items: center;
+  gap: 16px;
+  margin-top: 40px;
+}
+
+.cert-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 20px;
+}
+
+.cert-center {
+  min-width: 0;
+  text-align: center;
+}
+
+.cert-center img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.414;
+  object-fit: contain;
+  border-radius: 14px;
+  box-shadow: 0 12px 26px rgba(70, 65, 45, 0.15);
+}
+
+.cert-side {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  opacity: 0.7;
+  transition: opacity 0.2s;
+}
+
+.cert-side:hover {
+  opacity: 1;
+}
+
+.cert-side img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.414;
+  object-fit: contain;
+  border-radius: 10px;
+}
+
+.cert-prev,
+.cert-next {
+  width: 44px;
+  height: 44px;
+  border: 1px solid #747c58;
+  border-radius: 50%;
+  background: transparent;
+  color: #747c58;
+  font-size: 30px;
+  cursor: pointer;
+}
+
+.cert-prev:hover,
+.cert-next:hover {
+  background: #747c58;
+  color: #f4eddf;
+}
+
+.cert-center .certification-info {
+  margin-top: 18px;
+}
+
+@media (max-width: 700px) {
+  .cert-carousel {
+    grid-template-columns: 36px minmax(0, 1fr) 36px;
+    gap: 8px;
+  }
+
+  .cert-stage {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cert-side {
+    display: none;
+  }
+
+  .cert-prev,
+  .cert-next {
+    width: 36px;
+    height: 36px;
+  }
+}
