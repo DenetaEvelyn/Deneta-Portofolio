@@ -1914,3 +1914,54 @@ body {
     height: 36px;
   }
 }
+/* BINUS TV */
+.carousel-slide .project-visuals--binustv {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  justify-items: center;
+  gap: 14px;
+  width: 100%;
+  min-width: 0;
+}
+
+.carousel-slide .project-visuals--binustv img {
+  display: block;
+  width: 100%;
+  max-width: 500px;
+  height: auto;
+  max-height: 260px;
+  aspect-ratio: auto;
+  object-fit: contain;
+  background: transparent;
+  border-radius: 12px;
+}
+
+/* Logistics */
+.carousel-slide .project-visuals--logistics {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  justify-items: center;
+  gap: 14px;
+  width: 100%;
+  min-width: 0;
+}
+
+.carousel-slide .project-visuals--logistics img {
+  display: block;
+  width: 100%;
+  max-width: 500px;
+  height: auto;
+  max-height: 260px;
+  aspect-ratio: auto;
+  object-fit: contain;
+  background: transparent;
+  border-radius: 12px;
+}
+
+@media (max-width: 700px) {
+  .carousel-slide .project-visuals--logistics img {
+    max-height: 200px;
+  }
+}
